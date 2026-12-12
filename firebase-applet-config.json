@@ -1,12 +1,12 @@
 {
-  "projectId": "automatic-runway-6wjkk",
-  "appId": "1:1089198357275:web:adf6a2676b9606e1bd71be",
-  "apiKey": "AIzaSyAe-V5NQQ1BzdrPSx2LLFpkpRuqLgZyQfg",
-  "authDomain": "automatic-runway-6wjkk.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-cadenceaipersona-c096deb6-a8ec-4c10-a423-8662f605c0c0",
-  "storageBucket": "automatic-runway-6wjkk.firebasestorage.app",
-  "messagingSenderId": "1089198357275",
-  "measurementId": "",
-  "oAuthClientId": "1089198357275-t9ut630643mobned4306t10tgil4h16q.apps.googleusercontent.com",
+  "projectId": "cadence--ai-personal-trainer",
+  "appId": "1:607173291256:web:77e6c2aaffb3117780df0d",
+  "apiKey": "AIzaSyDEDVEJZW06oJUKccv7wJI2vhy6VNrjj2Q",
+  "authDomain": "cadence--ai-personal-trainer.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "cadence--ai-personal-trainer.firebasestorage.app",
+  "messagingSenderId": "607173291256",
+  "measurementId": "G-X739774F7J",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
