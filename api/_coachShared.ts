@@ -1,6 +1,6 @@
 import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 
-export const MODEL_NAME = "gemini-4-hydrogen";
+export const MODEL_NAME = "gemini-3.5-flash-lite";
 
 export function getAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -370,6 +370,7 @@ ${message}`;
     required: ["name", "sets", "reps", "cue", "demo_query", "key_cues", "suggested_weight"],
   };
 
+  const startedAt = Date.now();
   const response = await ai.models.generateContent({
     model: MODEL_NAME,
     contents: prompt,
@@ -472,6 +473,8 @@ ${message}`;
       },
     },
   });
+
+  console.log(`coach reply from ${MODEL_NAME} took ${Date.now() - startedAt} ms`);
 
   const parsed = safeParseJson<{ reply?: string }>(response.text, {});
   if (!parsed.reply) {
