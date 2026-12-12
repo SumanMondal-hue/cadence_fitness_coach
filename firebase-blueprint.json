@@ -1,0 +1,462 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Root user settings, preferences, and training streak metrics stored under users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["kg", "lbs"]
+        },
+        "restDurationSec": {
+          "type": "integer",
+          "description": "Default rest timer duration in seconds (15 to 300)."
+        },
+        "autoStartRest": {
+          "type": "boolean"
+        },
+        "restSoundEnabled": {
+          "type": "boolean"
+        },
+        "restVibrationEnabled": {
+          "type": "boolean"
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "bestStreak": {
+          "type": "integer"
+        },
+        "completedDaysCount": {
+          "type": "integer"
+        },
+        "lastWorkoutDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "unit",
+        "restDurationSec",
+        "autoStartRest",
+        "restSoundEnabled",
+        "restVibrationEnabled",
+        "currentStreak",
+        "bestStreak",
+        "completedDaysCount",
+        "lastWorkoutDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserOnboardingProfile": {
+      "title": "UserOnboardingProfile",
+      "description": "User display name, onboarding answers, goals, equipment, and injury guardrails stored under users/{userId}/profile/{profileId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "primaryGoal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "equipmentSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "weeklyFrequency": {
+          "type": "integer"
+        },
+        "sessionDurationMin": {
+          "type": "integer"
+        },
+        "injuriesNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "goals": {
+          "type": "array"
+        },
+        "injuriesOrLimits": {
+          "type": "array"
+        },
+        "equipment": {
+          "type": "array"
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "primaryGoal",
+        "experienceLevel",
+        "equipmentSummary",
+        "weeklyFrequency",
+        "sessionDurationMin",
+        "injuriesNotes",
+        "goals",
+        "injuriesOrLimits",
+        "equipment",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TempContextItem": {
+      "title": "TempContextItem",
+      "description": "Expiring short-term readiness or schedule context stored under users/{userId}/tempContext/{contextId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "expiresAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "uid", "note", "eventDate", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "WorkoutHistoryRecord": {
+      "title": "WorkoutHistoryRecord",
+      "description": "Completed workout log with logged weights and reflection stored under users/{userId}/workouts/{workoutId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "completedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "durationMin": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["kg", "lbs"]
+        },
+        "reflection": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "effort": {
+          "type": "string",
+          "enum": ["light", "solid", "too_hard"]
+        },
+        "exercises": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "date",
+        "completedAt",
+        "title",
+        "durationMin",
+        "unit",
+        "reflection",
+        "exercises",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActiveWorkoutDoc": {
+      "title": "ActiveWorkoutDoc",
+      "description": "Currently active or cleared locked workout state stored under users/{userId}/activeWorkout/{docId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hasActive": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "durationMin": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "locked"]
+        },
+        "exercises": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "hasActive",
+        "id",
+        "date",
+        "title",
+        "durationMin",
+        "status",
+        "exercises",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklyPlanDoc": {
+      "title": "WeeklyPlanDoc",
+      "description": "Current week's structured training split stored under users/{userId}/weeklyPlan/{docId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "totalWorkouts": {
+          "type": "integer"
+        },
+        "estimatedWeeklySets": {
+          "type": "integer"
+        },
+        "estimatedVolumeLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "periodizationInsight": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "muscleDistribution": {
+          "type": "array"
+        },
+        "days": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "id",
+        "title",
+        "totalWorkouts",
+        "estimatedWeeklySets",
+        "estimatedVolumeLabel",
+        "periodizationInsight",
+        "muscleDistribution",
+        "days",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessageDoc": {
+      "title": "ChatMessageDoc",
+      "description": "Coach conversation message stored under users/{userId}/chatMessages/{messageId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "coach"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAtIso": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "uid", "role", "text", "createdAtIso", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User settings, rest timer preferences, and workout streak summary."
+    },
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/UserOnboardingProfile" },
+      "description": "Onboarding profile document (e.g. users/{uid}/profile/onboarding) storing display name, goal, experience level, equipment, frequency, duration, and injuries."
+    },
+    "/users/{userId}/tempContext/{contextId}": {
+      "schema": { "$ref": "#/entities/TempContextItem" },
+      "description": "Expiring short-term readiness or sports schedule notes."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutHistoryRecord" },
+      "description": "Completed workout history entries used for calendar ticks, streaks, and AI Coach progression."
+    },
+    "/users/{userId}/activeWorkout/{docId}": {
+      "schema": { "$ref": "#/entities/ActiveWorkoutDoc" },
+      "description": "Current active workout session state synced across devices."
+    },
+    "/users/{userId}/weeklyPlan/{docId}": {
+      "schema": { "$ref": "#/entities/WeeklyPlanDoc" },
+      "description": "Current week's workout schedule synced across devices."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageDoc" },
+      "description": "Persisted Coach chat messages and structured proposals."
+    }
+  }
+}

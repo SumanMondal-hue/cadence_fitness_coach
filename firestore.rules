@@ -1,0 +1,412 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Global Hardened Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isOwner(userId) && request.auth.token.email_verified == true;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isStringList(val, maxItems, maxItemLen) {
+      return val is list &&
+        val.size() <= maxItems &&
+        (val.size() == 0 || (val[0] is string && val[0].size() <= maxItemLen));
+    }
+
+    function isValidISODate(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    // Entity Validators (Pillar 2: Validation Blueprints)
+    function isValidUserAccount(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'unit', 'restDurationSec', 'autoStartRest',
+          'restSoundEnabled', 'restVibrationEnabled',
+          'currentStreak', 'bestStreak', 'completedDaysCount',
+          'lastWorkoutDate', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'unit', 'restDurationSec', 'autoStartRest',
+          'restSoundEnabled', 'restVibrationEnabled',
+          'currentStreak', 'bestStreak', 'completedDaysCount',
+          'lastWorkoutDate', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.unit in ['kg', 'lbs'] &&
+        data.restDurationSec is int && data.restDurationSec >= 15 && data.restDurationSec <= 300 &&
+        data.autoStartRest is bool &&
+        data.restSoundEnabled is bool &&
+        data.restVibrationEnabled is bool &&
+        data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000 &&
+        data.bestStreak is int && data.bestStreak >= 0 && data.bestStreak <= 10000 &&
+        data.completedDaysCount is int && data.completedDaysCount >= 0 && data.completedDaysCount <= 100000 &&
+        data.lastWorkoutDate is string && data.lastWorkoutDate.size() <= 20 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOnboardingProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'primaryGoal', 'experienceLevel',
+          'equipmentSummary', 'weeklyFrequency', 'sessionDurationMin',
+          'injuriesNotes', 'goals', 'injuriesOrLimits', 'equipment',
+          'onboardingCompleted', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'photoUrl', 'primaryGoal', 'experienceLevel',
+          'equipmentSummary', 'weeklyFrequency', 'sessionDurationMin',
+          'injuriesNotes', 'goals', 'injuriesOrLimits', 'equipment',
+          'onboardingCompleted', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 1000)) &&
+        data.primaryGoal is string && data.primaryGoal.size() >= 1 && data.primaryGoal.size() <= 80 &&
+        data.experienceLevel in ['Beginner', 'Intermediate', 'Advanced'] &&
+        data.equipmentSummary is string && data.equipmentSummary.size() >= 1 && data.equipmentSummary.size() <= 120 &&
+        data.weeklyFrequency is int && data.weeklyFrequency >= 1 && data.weeklyFrequency <= 7 &&
+        data.sessionDurationMin is int && data.sessionDurationMin >= 15 && data.sessionDurationMin <= 120 &&
+        data.injuriesNotes is string && data.injuriesNotes.size() <= 500 &&
+        isStringList(data.goals, 12, 160) &&
+        isStringList(data.injuriesOrLimits, 12, 200) &&
+        isStringList(data.equipment, 12, 160) &&
+        data.onboardingCompleted is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTempContext(data, userId, contextId) {
+      return data.keys().hasAll([
+          'id', 'uid', 'note', 'eventDate', 'expiresAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'uid', 'note', 'eventDate', 'expiresAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == contextId &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.note is string && data.note.size() >= 1 && data.note.size() <= 160 &&
+        isValidISODate(data.eventDate) &&
+        isValidISODate(data.expiresAt) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkoutHistory(data, userId, workoutId) {
+      return data.keys().hasAll([
+          'id', 'uid', 'date', 'completedAt', 'title', 'durationMin',
+          'unit', 'reflection', 'exercises', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'uid', 'date', 'completedAt', 'title', 'durationMin',
+          'unit', 'reflection', 'effort', 'exercises', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == workoutId &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        isValidISODate(data.date) &&
+        data.completedAt is string && data.completedAt.size() >= 1 && data.completedAt.size() <= 64 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.durationMin is int && data.durationMin >= 1 && data.durationMin <= 300 &&
+        data.unit in ['kg', 'lbs'] &&
+        data.reflection is string && data.reflection.size() <= 500 &&
+        (!('effort' in data) || data.effort in ['light', 'solid', 'too_hard']) &&
+        data.exercises is list && data.exercises.size() <= 25 &&
+        (data.exercises.size() == 0 || data.exercises[0] is map) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidActiveWorkout(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'hasActive', 'id', 'date', 'title', 'durationMin',
+          'status', 'exercises', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'hasActive', 'id', 'date', 'title', 'durationMin',
+          'status', 'exercises', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.hasActive is bool &&
+        data.id is string && data.id.size() <= 128 &&
+        data.date is string && data.date.size() <= 20 &&
+        data.title is string && data.title.size() <= 120 &&
+        data.durationMin is int && data.durationMin >= 0 && data.durationMin <= 300 &&
+        data.status in ['draft', 'locked'] &&
+        data.exercises is list && data.exercises.size() <= 25 &&
+        (data.exercises.size() == 0 || data.exercises[0] is map) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWeeklyPlan(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'id', 'title', 'totalWorkouts', 'estimatedWeeklySets',
+          'estimatedVolumeLabel', 'periodizationInsight',
+          'muscleDistribution', 'days', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'id', 'title', 'totalWorkouts', 'estimatedWeeklySets',
+          'estimatedVolumeLabel', 'periodizationInsight',
+          'muscleDistribution', 'days', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.id is string && data.id.size() >= 1 && data.id.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.totalWorkouts is int && data.totalWorkouts >= 0 && data.totalWorkouts <= 14 &&
+        data.estimatedWeeklySets is int && data.estimatedWeeklySets >= 0 && data.estimatedWeeklySets <= 300 &&
+        data.estimatedVolumeLabel is string && data.estimatedVolumeLabel.size() <= 80 &&
+        data.periodizationInsight is string && data.periodizationInsight.size() <= 800 &&
+        data.muscleDistribution is list && data.muscleDistribution.size() <= 8 &&
+        (data.muscleDistribution.size() == 0 || data.muscleDistribution[0] is map) &&
+        data.days is list && data.days.size() <= 7 &&
+        (data.days.size() == 0 || data.days[0] is map) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId, messageId) {
+      return data.keys().hasAll([
+          'id', 'uid', 'role', 'text', 'createdAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'uid', 'role', 'text', 'createdAtIso',
+          'workoutProposal', 'weeklyPreview', 'formCheck',
+          'extractedBadges', 'videoLabel', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == messageId &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.role in ['user', 'coach'] &&
+        data.text is string && data.text.size() <= 4000 &&
+        data.createdAtIso is string && data.createdAtIso.size() <= 64 &&
+        (!('workoutProposal' in data) || data.workoutProposal is map) &&
+        (!('weeklyPreview' in data) || data.weeklyPreview is map) &&
+        (!('formCheck' in data) || data.formCheck is map) &&
+        (!('extractedBadges' in data) || isStringList(data.extractedBadges, 12, 160)) &&
+        (!('videoLabel' in data) || (data.videoLabel is string && data.videoLabel.size() <= 160)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Root user account document (PII-isolated, owner-only)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+      allow create: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidUserAccount(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isVerifiedOwner(userId) &&
+        isValidUserAccount(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'unit', 'restDurationSec', 'autoStartRest',
+          'restSoundEnabled', 'restVibrationEnabled',
+          'currentStreak', 'bestStreak', 'completedDaysCount',
+          'lastWorkoutDate', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+
+      // Onboarding & Personalization Profile: users/{uid}/profile/{profileId}
+      match /profile/{profileId} {
+        allow get: if isValidId(userId) && isValidId(profileId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(profileId) &&
+          isVerifiedOwner(userId) &&
+          isValidOnboardingProfile(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if isValidId(userId) &&
+          isValidId(profileId) &&
+          isVerifiedOwner(userId) &&
+          isValidOnboardingProfile(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'photoUrl', 'primaryGoal', 'experienceLevel',
+            'equipmentSummary', 'weeklyFrequency', 'sessionDurationMin',
+            'injuriesNotes', 'goals', 'injuriesOrLimits', 'equipment',
+            'onboardingCompleted', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(profileId) && isVerifiedOwner(userId);
+      }
+
+      // Expiring Temporary Context: users/{uid}/tempContext/{contextId}
+      match /tempContext/{contextId} {
+        allow get: if isValidId(userId) && isValidId(contextId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(contextId) &&
+          isVerifiedOwner(userId) &&
+          isValidTempContext(incoming(), userId, contextId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if isValidId(userId) &&
+          isValidId(contextId) &&
+          isVerifiedOwner(userId) &&
+          isValidTempContext(incoming(), userId, contextId) &&
+          incoming().id == existing().id &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'note', 'eventDate', 'expiresAt', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(contextId) && isVerifiedOwner(userId);
+      }
+
+      // Workout History: users/{uid}/workouts/{workoutId}
+      match /workouts/{workoutId} {
+        allow get: if isValidId(userId) && isValidId(workoutId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(workoutId) &&
+          isVerifiedOwner(userId) &&
+          isValidWorkoutHistory(incoming(), userId, workoutId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if isValidId(userId) &&
+          isValidId(workoutId) &&
+          isVerifiedOwner(userId) &&
+          isValidWorkoutHistory(incoming(), userId, workoutId) &&
+          incoming().id == existing().id &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'reflection', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(workoutId) && isVerifiedOwner(userId);
+      }
+
+      // Active Workout Session: users/{uid}/activeWorkout/{docId}
+      match /activeWorkout/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(docId) &&
+          isVerifiedOwner(userId) &&
+          isValidActiveWorkout(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if isValidId(userId) &&
+          isValidId(docId) &&
+          isVerifiedOwner(userId) &&
+          isValidActiveWorkout(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'hasActive', 'id', 'date', 'title', 'durationMin',
+            'status', 'exercises', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(docId) && isVerifiedOwner(userId);
+      }
+
+      // Weekly Plan: users/{uid}/weeklyPlan/{docId}
+      match /weeklyPlan/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(docId) &&
+          isVerifiedOwner(userId) &&
+          isValidWeeklyPlan(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if isValidId(userId) &&
+          isValidId(docId) &&
+          isVerifiedOwner(userId) &&
+          isValidWeeklyPlan(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'id', 'title', 'totalWorkouts', 'estimatedWeeklySets',
+            'estimatedVolumeLabel', 'periodizationInsight',
+            'muscleDistribution', 'days', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(docId) && isVerifiedOwner(userId);
+      }
+
+      // Chat Messages: users/{uid}/chatMessages/{messageId}
+      match /chatMessages/{messageId} {
+        allow get: if isValidId(userId) && isValidId(messageId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(messageId) &&
+          isVerifiedOwner(userId) &&
+          isValidChatMessage(incoming(), userId, messageId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentUserExists(userId);
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(messageId) && isVerifiedOwner(userId);
+      }
+    }
+  }
+}

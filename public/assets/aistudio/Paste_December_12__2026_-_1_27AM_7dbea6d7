@@ -1,0 +1,2656 @@
+<!-- Coach View -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadence — Coach</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C0F500',
+        'on-accent': '#161F00',
+        'accent-muted': '#273500',
+        'on-accent-muted': '#D9FF75',
+        'surface': '#111318',
+        'surface-lowest': '#0C0E13',
+        'surface-low': '#1A1B21',
+        'surface-card': '#1E2025',
+        'surface-high': '#282A2F',
+        'surface-highest': '#33353A',
+        'on-surface': '#F0F0F7',
+        'on-surface-muted': '#AAABB2',
+        'outline': '#5D5E64',
+        'outline-subtle': '#2E3036',
+        'info': '#B5C9D9',
+        'on-info': '#081E29',
+        'info-container': '#1F333F',
+        'on-info-container': '#D0E5F5',
+        'danger': '#FFB4AB',
+        'on-danger': '#690005',
+        'danger-container': '#93000A',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'metric': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'metric-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Top App Header & Active Context Strip -->
+  <header class="sticky top-0 z-30 bg-surface-low border-b border-outline-subtle">
+    <div class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Cadence</span>
+        <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px] text-accent" aria-hidden="true">calendar_today</span>
+          <span>Sat, Dec 12</span>
+        </span>
+      </div>
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Memory and history" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-subtle text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+      </button>
+    </div>
+
+    <!-- Active Context Strip -->
+    <div id="context-strip" class="px-page-margin pb-gutter-md flex items-center gap-gutter-sm overflow-x-auto no-scrollbar" aria-label="Active life context">
+      <!-- COMPONENT: chip-input -->
+      <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="context-chip inline-flex items-center gap-gutter-xs min-h-[32px] pl-gutter-md pr-gutter-xs py-1 rounded-full bg-info-container border border-outline-subtle text-on-info-container font-label text-label-sm whitespace-nowrap shrink-0">
+        <span data-design-text-token="label-sm">Softball double header · Exp Dec 15</span>
+        <button type="button" aria-label="Remove Softball double header" onclick="this.closest(&#39;.context-chip&#39;).remove()" class="inline-flex items-center justify-center w-6 h-6 rounded-full text-on-info-container hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+        </button>
+      </span>
+
+      <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="context-chip inline-flex items-center gap-gutter-xs min-h-[32px] pl-gutter-md pr-gutter-xs py-1 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap shrink-0">
+        <span data-design-text-token="label-sm">5 h sleep · Today</span>
+        <button type="button" aria-label="Remove 5 h sleep" onclick="this.closest(&#39;.context-chip&#39;).remove()" class="inline-flex items-center justify-center w-6 h-6 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+        </button>
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Chat Feed -->
+  <main class="flex-1 px-page-margin pt-gutter-lg pb-44 flex flex-col gap-gutter-lg">
+
+    <!-- User Message Bubble -->
+    <div class="flex justify-end">
+      <div class="max-w-[85%] rounded-lg rounded-br-sm bg-surface-high px-gutter-lg py-gutter-md border border-outline-subtle">
+        <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+          Slept 5 hours last night and my legs are still heavy from softball. Want to hit upper body today without frying my lower back.
+        </p>
+      </div>
+    </div>
+
+    <!-- AI Coach Message Bubble -->
+    <div class="flex flex-col items-start gap-gutter-md">
+      <div class="max-w-[90%] rounded-lg rounded-bl-sm bg-surface-low px-gutter-lg py-gutter-md border border-outline-subtle">
+        <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+          Got it. We’ll keep everything seated or supported, trim total sets for your 5 h recovery, and tuck elbows on incline press to protect your left shoulder.
+        </p>
+      </div>
+
+      <!-- Structured Workout Proposal Card (Hero Component) -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Upper Push &amp; Core</h2>
+            <p class="font-metric text-metric-sm text-on-surface-muted mt-1 tabular-nums" data-design-text-token="metric-sm">45 min · 5 exercises</p>
+          </div>
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-accent-muted text-on-accent-muted font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            Today’s Plan
+          </span>
+        </header>
+
+        <!-- Compact Preview List -->
+        <ul class="divide-y divide-outline-subtle border-y border-outline-subtle">
+          <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Incline Dumbbell Press</span>
+            <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 8–10</span>
+          </li>
+          <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cable Lateral Raise</span>
+            <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 12–15</span>
+          </li>
+          <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Weighted Plank</span>
+            <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 45 s</span>
+          </li>
+          <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Seated Cable Fly</span>
+            <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 12–15</span>
+          </li>
+          <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Dead Bug</span>
+            <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 10 / side</span>
+          </li>
+        </ul>
+
+        <!-- Primary CTA -->
+        <footer>
+          <!-- COMPONENT: button-primary -->
+          <button id="lock-in-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="this.querySelector(&#39;[data-design-text-token]&#39;).textContent = &#39;Locked In · Ready in Workout&#39;" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-md rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-accent-muted active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Lock In Workout</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+
+    <!-- Form-Check Chat Exchange -->
+    <div class="flex justify-end">
+      <div class="max-w-[85%] rounded-lg rounded-br-sm bg-surface-high p-gutter-sm border border-outline-subtle flex flex-col gap-gutter-xs">
+        <div class="relative w-56 aspect-video rounded-md overflow-hidden bg-surface-lowest border border-outline-subtle">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALgd2LE18udVocSOv0yEnvgIABcb9P6DOf_o4VL1-P-obDRKEJ9ZAcgevReBjWplIAsxzAE3_Dg_7N9uU4CJvT-aQOHGYYx4KPUHAFZT1WxE_SNEY-lF70R4hGrVHZYOGv48fogPEk-Bvax56Uq_3bOgLGOjdSqIR_m3ZD00Y2HYDqw-tvVIPlK3_X3KNGcULP6whDRri1n6hWOCGIfrB4ClZURw21uEaN28VS_SV_RyOVLtkyeXX8pVCQKrtUKw" alt="Incline DB Press set clip" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-surface-lowest/40 flex items-center justify-center">
+            <span class="w-10 h-10 rounded-full bg-surface-lowest/80 text-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+          </div>
+          <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-surface-lowest/85 text-on-surface font-metric text-metric-sm tabular-nums" data-design-text-token="metric-sm">
+            0:18 · Incline DB Press
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start gap-gutter-sm">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="max-w-[92%] rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">videocam</span>
+          <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Form Check Feedback</h3>
+        </header>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="px-1.5 py-0.5 rounded-sm bg-accent-muted text-on-accent-muted font-metric text-metric-sm tabular-nums shrink-0" data-design-text-token="metric-sm">0:06</span>
+            <span class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Great elbow angle—tuck keeps your shoulder packed.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="px-1.5 py-0.5 rounded-sm bg-accent-muted text-on-accent-muted font-metric text-metric-sm tabular-nums shrink-0" data-design-text-token="metric-sm">0:12</span>
+            <span class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Pause 1 second at the bottom to keep tension off your left shoulder.</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+  </main>
+
+  <!-- Fixed Bottom Dock: Quick Prompts + Input Bar + 2-Tab Navigation -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-surface-low border-t border-outline-subtle">
+    <!-- Quick-prompt suggestion chips -->
+    <div class="px-page-margin pt-gutter-sm pb-gutter-xs flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+      <!-- COMPONENT: chip-action -->
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="document.getElementById(&#39;coach-input&#39;).value = &#39;Plan today&#39;" class="inline-flex items-center min-h-9 px-gutter-md py-1 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change hover:bg-surface-high shrink-0">
+        <span data-design-text-token="label-sm">Plan today</span>
+      </button>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="document.getElementById(&#39;coach-input&#39;).value = &#39;Weekly split&#39;" class="inline-flex items-center min-h-9 px-gutter-md py-1 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change hover:bg-surface-high shrink-0">
+        <span data-design-text-token="label-sm">Weekly split</span>
+      </button>
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="document.getElementById(&#39;coach-input&#39;).value = &#39;Feeling sore&#39;" class="inline-flex items-center min-h-9 px-gutter-md py-1 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change hover:bg-surface-high shrink-0">
+        <span data-design-text-token="label-sm">Feeling sore</span>
+      </button>
+    </div>
+
+    <!-- Rounded Text Input Bar -->
+    <div class="px-page-margin py-gutter-sm">
+      <form onsubmit="event.preventDefault()" class="flex items-center gap-gutter-xs rounded-full bg-surface-card border border-outline-subtle pl-gutter-lg pr-1.5 py-1.5">
+        <input id="coach-input" type="text" placeholder="Ask your coach or adjust today..." aria-label="Message AI coach" class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <button type="button" aria-label="Upload set video" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+        </button>
+        <button type="button" aria-label="Voice input" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+        </button>
+        <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-on-accent hover:bg-on-accent-muted transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Persistent 2-Tab Bottom Navigation Bar -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="border-t border-outline-subtle px-page-margin py-gutter-xs bg-surface-low">
+      <div role="tablist" class="grid grid-cols-2 gap-gutter-sm">
+        <a href="#" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">forum</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Coach</span>
+        </a>
+        <a href="../active-workout/ActiveWorkout.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fitness_center</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workout</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+
+</body></html>
+
+<!-- Active Workout -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadence — Active Workout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C0F500',
+        'on-accent': '#161F00',
+        'accent-muted': '#273500',
+        'on-accent-muted': '#D9FF75',
+        'surface': '#111318',
+        'surface-lowest': '#0C0E13',
+        'surface-low': '#1A1B21',
+        'surface-card': '#1E2025',
+        'surface-high': '#282A2F',
+        'surface-highest': '#33353A',
+        'on-surface': '#F0F0F7',
+        'on-surface-muted': '#AAABB2',
+        'outline': '#5D5E64',
+        'outline-subtle': '#2E3036',
+        'info': '#B5C9D9',
+        'on-info': '#081E29',
+        'info-container': '#1F333F',
+        'on-info-container': '#D0E5F5',
+        'danger': '#FFB4AB',
+        'on-danger': '#690005',
+        'danger-container': '#93000A',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'metric': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'metric-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Workout Header + Progress Bar -->
+  <header class="sticky top-0 z-30 bg-surface-low border-b border-outline-subtle">
+    <div class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Upper Push &amp; Core</h1>
+        <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sat, Dec 12 · Locked</p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Interactive Rest Timer Pill -->
+        <!-- COMPONENT: chip-with-icon -->
+        <button id="rest-timer-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleTimer()" class="inline-flex items-center gap-1.5 min-h-[36px] px-gutter-md py-1 rounded-full bg-accent-muted border border-accent text-on-accent-muted font-metric text-metric-sm tabular-nums whitespace-nowrap transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+          <span id="rest-timer-label" data-design-text-token="metric-sm">Rest 1:30</span>
+        </button>
+
+        <!-- Subtle Finish Button -->
+        <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-gutter-md py-1 rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Finish</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slim Horizontal Progress Bar -->
+    <div class="px-page-margin pb-gutter-md flex items-center gap-gutter-md">
+      <div class="flex-1 h-1.5 rounded-full bg-surface-high overflow-hidden" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="9">
+        <div id="progress-fill" class="h-full bg-accent rounded-full transition-colors duration-state-change" style="width: 11%;"></div>
+      </div>
+      <span id="progress-count" class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">1 / 9 sets</span>
+    </div>
+  </header>
+
+  <!-- Scrollable Vertical List of Exercise Cards -->
+  <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+    <!-- Exercise Card 1: Incline Dumbbell Press -->
+    <!-- COMPONENT: card-action -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex items-start gap-gutter-md min-w-0">
+          <a href="../exercise-video-sheet/ExerciseVideoSheet.html" aria-label="Watch Incline Dumbbell Press demo" class="relative w-14 h-14 rounded-md overflow-hidden border border-outline-subtle bg-surface-high shrink-0 block">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrALgd2LE18udVocSOv0yEnvgIABcb9P6DOf_o4VL1-P-obDRKEJ9ZAcgevReBjWplIAsxzAE3_Dg_7N9uU4CJvT-aQOHGYYx4KPUHAFZT1WxE_SNEY-lF70R4hGrVHZYOGv48fogPEk-Bvax56Uq_3bOgLGOjdSqIR_m3ZD00Y2HYDqw-tvVIPlK3_X3KNGcULP6whDRri1n6hWOCGIfrB4ClZURw21uEaN28VS_SV_RyOVLtkyeXX8pVCQKrtUKw" alt="Incline Dumbbell Press form demo" class="w-full h-full object-cover">
+            <span class="absolute inset-0 bg-surface-lowest/45 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+          </a>
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Incline Dumbbell Press</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+              30° bench, tuck elbows slightly to protect left shoulder
+            </p>
+          </div>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 8–10</span>
+      </header>
+
+      <!-- Set-Logging Table -->
+      <!-- COMPONENT: table-standard -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Reps</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Set 1: Completed -->
+            <tr class="set-row bg-accent-muted/40" data-done="true">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-accent tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">9</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Set 1 completed" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-accent text-on-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Set 2: Active -->
+            <tr class="set-row bg-surface-high" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">8–10</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-highest border border-outline text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Set 3: Upcoming -->
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">8–10</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline Form Tip Disclosure (Hidden by default) -->
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Keep shoulder blades pinned into the bench and lower dumbbells for a 2-second count until upper arms are parallel to the floor.
+        </p>
+      </div>
+
+      <!-- Card Actions: Form Tip & Swap -->
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-sm">Form Check</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Exercise Card 2: Cable Lateral Raise -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex items-start gap-gutter-md min-w-0">
+          <a href="../exercise-video-sheet/ExerciseVideoSheet.html" aria-label="Watch Cable Lateral Raise demo" class="relative w-14 h-14 rounded-md overflow-hidden border border-outline-subtle bg-surface-high shrink-0 block">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDhM7-PBvSzM9VJ9XRrCeCjEQIUpD7tRfYiEyaVQVYwFDzhcVKoc85fzQkksVbApVeCOURecVz2FSbLgwLxdhHQ-1y1NOD4vO-a_1gYyGzu0A3tiI4xW4drDoGTq4_APJEQ-tP00JvGLl358PLL5OBEz_HCTgahq42zQyCkTHrVhx8ch1vLKdVbtxQONep5LTq_r4nueRZuflONe4Thfeu3ds4oryFcZPiDtZWFHUTKGYIsJ-JKBkaOyt1f1-x_hEPmZU" alt="Cable Lateral Raise form demo" class="w-full h-full object-cover">
+            <span class="absolute inset-0 bg-surface-lowest/45 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+          </a>
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cable Lateral Raise</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+              Lead with elbows, pause 1 s at shoulder height
+            </p>
+          </div>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 12–15</span>
+      </header>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Reps</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 1" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Set pulley at wrist height and sweep slightly forward (20° scapular plane) to keep tension on the side delt.
+        </p>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-sm">Form Check</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Exercise Card 3: Weighted Plank -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex items-start gap-gutter-md min-w-0">
+          <a href="../exercise-video-sheet/ExerciseVideoSheet.html" aria-label="Watch Weighted Plank demo" class="relative w-14 h-14 rounded-md overflow-hidden border border-outline-subtle bg-surface-high shrink-0 block">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtnAlnKamINXrMcWcOHnaQiWa4fGiCcVwFlIvUM3d6Zq7RWVYY1aste1yHLaQYtsv52M0bDq51SHZn7Cj_r3NMZD9AS8YVNOMDc1S2hQt1wpZKjLTBJXpe7oNdaNrssPm6M1k-E6RNzw_ZeGCQBGl2l2safkY6cs8aJZ-gBRDIJoWvhBW884JSIviERySxiQhBM9sVBMkrNmTzU7yChsYiD1AraHAbj83mWtyewQ97hubdxxlz3_zg4ofjjmex" alt="Weighted Plank form demo" class="w-full h-full object-cover">
+            <span class="absolute inset-0 bg-surface-lowest/45 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+          </a>
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Weighted Plank</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+              Brace ribs down, squeeze glutes, breathe steady
+            </p>
+          </div>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 45 s</span>
+      </header>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Time</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 1" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Tuck your pelvis slightly toward your ribs so the lower back stays neutral under load.
+        </p>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">videocam</span>
+          <span data-design-text-token="label-sm">Form Check</span>
+        </button>
+      </footer>
+    </article>
+
+  </main>
+
+  <!-- Persistent 2-Tab Bottom Navigation Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-surface-low border-t border-outline-subtle">
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="px-page-margin py-gutter-xs bg-surface-low">
+      <div role="tablist" class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../coach-view/CoachView.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Coach</span>
+        </a>
+        <a href="#" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fitness_center</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workout</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    let timerSeconds = 90;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const label = document.getElementById('rest-timer-label');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 90;
+      timerInterval = setInterval(() => {
+        timerSeconds -= 1;
+        label.textContent = `Rest ${formatTime(Math.max(0, timerSeconds))}`;
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }, 1000);
+    }
+
+    function toggleSet(btn) {
+      const row = btn.closest('.set-row');
+      const isDone = row.getAttribute('data-done') === 'true';
+      row.setAttribute('data-done', isDone ? 'false' : 'true');
+
+      if (!isDone) {
+        row.className = 'set-row bg-accent-muted/40';
+        btn.className = 'set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-accent text-on-accent transition-colors duration-state-change';
+        const cells = row.querySelectorAll('td');
+        cells[0].className = 'py-2 pl-3 rounded-l-md font-metric text-metric-md text-accent tabular-nums';
+        cells[1].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+        cells[2].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+      } else {
+        row.className = 'set-row bg-surface-high';
+        btn.className = 'set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-highest border border-outline text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change';
+        const cells = row.querySelectorAll('td');
+        cells[0].className = 'py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface tabular-nums';
+        cells[1].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+        cells[2].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+      }
+
+      const allRows = document.querySelectorAll('.set-row');
+      const doneRows = document.querySelectorAll('.set-row[data-done="true"]');
+      const pct = Math.round((doneRows.length / allRows.length) * 100);
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-count').textContent = `${doneRows.length} / ${allRows.length} sets`;
+    }
+  </script>
+
+
+
+</body></html>
+
+<!-- Form Tip Sheet -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadence — Active Workout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C0F500',
+        'on-accent': '#161F00',
+        'accent-muted': '#273500',
+        'on-accent-muted': '#D9FF75',
+        'surface': '#111318',
+        'surface-lowest': '#0C0E13',
+        'surface-low': '#1A1B21',
+        'surface-card': '#1E2025',
+        'surface-high': '#282A2F',
+        'surface-highest': '#33353A',
+        'on-surface': '#F0F0F7',
+        'on-surface-muted': '#AAABB2',
+        'outline': '#5D5E64',
+        'outline-subtle': '#2E3036',
+        'info': '#B5C9D9',
+        'on-info': '#081E29',
+        'info-container': '#1F333F',
+        'on-info-container': '#D0E5F5',
+        'danger': '#FFB4AB',
+        'on-danger': '#690005',
+        'danger-container': '#93000A',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'metric': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'metric-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Workout Header + Progress Bar -->
+  <header class="sticky top-0 z-30 bg-surface-low border-b border-outline-subtle">
+    <div class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Upper Push &amp; Core</h1>
+        <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sat, Dec 12 · Locked</p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Interactive Rest Timer Pill -->
+        <!-- COMPONENT: chip-with-icon -->
+        <button id="rest-timer-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleTimer()" class="inline-flex items-center gap-1.5 min-h-[36px] px-gutter-md py-1 rounded-full bg-accent-muted border border-accent text-on-accent-muted font-metric text-metric-sm tabular-nums whitespace-nowrap transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+          <span id="rest-timer-label" data-design-text-token="metric-sm">Rest 1:30</span>
+        </button>
+
+        <!-- Subtle Finish Button -->
+        <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-gutter-md py-1 rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Finish</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slim Horizontal Progress Bar -->
+    <div class="px-page-margin pb-gutter-md flex items-center gap-gutter-md">
+      <div class="flex-1 h-1.5 rounded-full bg-surface-high overflow-hidden" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="9">
+        <div id="progress-fill" class="h-full bg-accent rounded-full transition-colors duration-state-change" style="width: 11%;"></div>
+      </div>
+      <span id="progress-count" class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">1 / 9 sets</span>
+    </div>
+  </header>
+
+  <!-- Scrollable Vertical List of Exercise Cards -->
+  <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+    <!-- Exercise Card 1: Incline Dumbbell Press -->
+    <!-- COMPONENT: card-action -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Incline Dumbbell Press</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            30° bench, tuck elbows slightly to protect left shoulder
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 8–10</span>
+      </header>
+
+      <!-- Set-Logging Table -->
+      <!-- COMPONENT: table-standard -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Reps</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Set 1: Completed -->
+            <tr class="set-row bg-accent-muted/40" data-done="true">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-accent tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">9</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Set 1 completed" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-accent text-on-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Set 2: Active -->
+            <tr class="set-row bg-surface-high" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">8–10</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-highest border border-outline text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Set 3: Upcoming -->
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">8–10</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline Form Tip Disclosure (Hidden by default) -->
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Keep shoulder blades pinned into the bench and lower dumbbells for a 2-second count until upper arms are parallel to the floor.
+        </p>
+      </div>
+
+      <!-- Card Actions: Form Tip & Swap -->
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Exercise Card 2: Cable Lateral Raise -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cable Lateral Raise</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            Lead with elbows, pause 1 s at shoulder height
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 12–15</span>
+      </header>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Reps</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 1" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Set pulley at wrist height and sweep slightly forward (20° scapular plane) to keep tension on the side delt.
+        </p>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Exercise Card 3: Weighted Plank -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Weighted Plank</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            Brace ribs down, squeeze glutes, breathe steady
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 45 s</span>
+      </header>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Time</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 1" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Tuck your pelvis slightly toward your ribs so the lower back stays neutral under load.
+        </p>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+  </main>
+
+  <!-- Persistent 2-Tab Bottom Navigation Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-surface-low border-t border-outline-subtle">
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="px-page-margin py-gutter-xs bg-surface-low">
+      <div role="tablist" class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../coach-view/CoachView.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Coach</span>
+        </a>
+        <a href="#" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fitness_center</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workout</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Scrim + Form Tip Bottom Sheet -->
+  <div class="fixed inset-0 z-40 bg-surface-lowest/80" aria-hidden="true"></div>
+  <section role="dialog" aria-modal="true" aria-labelledby="form-tip-title" class="fixed inset-x-0 bottom-0 z-50 rounded-t-xl bg-surface-low border-t border-outline-subtle px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+    <!-- Sheet Header -->
+    <header class="flex items-start justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-accent-muted text-on-accent-muted font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lightbulb</span>
+            <span>Form Tip</span>
+          </span>
+        </div>
+        <h2 id="form-tip-title" class="font-headline text-headline-md text-on-surface mt-gutter-xs" data-design-text-token="headline-md">Incline Dumbbell Press</h2>
+      </div>
+      <!-- COMPONENT: button-icon -->
+      <a href="../active-workout/ActiveWorkout.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close form tip" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-outline-subtle text-on-surface hover:bg-surface-high transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </a>
+    </header>
+
+    <!-- AI Coaching Breakdown -->
+    <div class="rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-sm">
+      <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">AI Coaching Breakdown</h3>
+      <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+        Setting the bench to 30° and tucking your elbows keeps your left shoulder joint centered while shifting mechanical tension onto the upper chest—no need to lock out hard at the top.
+      </p>
+    </div>
+
+    <!-- Key Cues -->
+    <div class="flex flex-col gap-gutter-sm">
+      <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Key Cues</h3>
+      <ul class="flex flex-col gap-gutter-sm">
+        <li class="flex items-start gap-gutter-sm rounded-md bg-surface-card border border-outline-subtle px-gutter-md py-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-accent mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">30° bench angle—avoid steep 45° to reduce front-delt takeover.</span>
+        </li>
+        <li class="flex items-start gap-gutter-sm rounded-md bg-surface-card border border-outline-subtle px-gutter-md py-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-accent mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Tuck elbows ~45° toward ribs, never flared out at 90°.</span>
+        </li>
+        <li class="flex items-start gap-gutter-sm rounded-md bg-surface-card border border-outline-subtle px-gutter-md py-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-accent mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">2-second lower until upper arms reach parallel, then drive up.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Quick Follow-Up Input Box -->
+    <form onsubmit="event.preventDefault()" class="flex items-center gap-gutter-xs rounded-full bg-surface-card border border-outline-subtle pl-gutter-lg pr-1.5 py-1.5">
+      <input type="text" placeholder="Ask a quick form question..." aria-label="Ask a quick form question" class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+      <button type="submit" aria-label="Send form question" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-on-accent hover:bg-on-accent-muted transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+      </button>
+    </form>
+  </section>
+
+  <script>
+    let timerSeconds = 90;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const label = document.getElementById('rest-timer-label');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 90;
+      timerInterval = setInterval(() => {
+        timerSeconds -= 1;
+        label.textContent = `Rest ${formatTime(Math.max(0, timerSeconds))}`;
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }, 1000);
+    }
+
+    function toggleSet(btn) {
+      const row = btn.closest('.set-row');
+      const isDone = row.getAttribute('data-done') === 'true';
+      row.setAttribute('data-done', isDone ? 'false' : 'true');
+
+      if (!isDone) {
+        row.className = 'set-row bg-accent-muted/40';
+        btn.className = 'set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-accent text-on-accent transition-colors duration-state-change';
+        const cells = row.querySelectorAll('td');
+        cells[0].className = 'py-2 pl-3 rounded-l-md font-metric text-metric-md text-accent tabular-nums';
+        cells[1].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+        cells[2].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+      } else {
+        row.className = 'set-row bg-surface-high';
+        btn.className = 'set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-highest border border-outline text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change';
+        const cells = row.querySelectorAll('td');
+        cells[0].className = 'py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface tabular-nums';
+        cells[1].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+        cells[2].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+      }
+
+      const allRows = document.querySelectorAll('.set-row');
+      const doneRows = document.querySelectorAll('.set-row[data-done="true"]');
+      const pct = Math.round((doneRows.length / allRows.length) * 100);
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-count').textContent = `${doneRows.length} / ${allRows.length} sets`;
+    }
+  </script>
+
+
+
+</body></html>
+
+<!-- Swap Exercise Sheet -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadence — Active Workout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C0F500',
+        'on-accent': '#161F00',
+        'accent-muted': '#273500',
+        'on-accent-muted': '#D9FF75',
+        'surface': '#111318',
+        'surface-lowest': '#0C0E13',
+        'surface-low': '#1A1B21',
+        'surface-card': '#1E2025',
+        'surface-high': '#282A2F',
+        'surface-highest': '#33353A',
+        'on-surface': '#F0F0F7',
+        'on-surface-muted': '#AAABB2',
+        'outline': '#5D5E64',
+        'outline-subtle': '#2E3036',
+        'info': '#B5C9D9',
+        'on-info': '#081E29',
+        'info-container': '#1F333F',
+        'on-info-container': '#D0E5F5',
+        'danger': '#FFB4AB',
+        'on-danger': '#690005',
+        'danger-container': '#93000A',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'metric': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'metric-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Workout Header + Progress Bar -->
+  <header class="sticky top-0 z-30 bg-surface-low border-b border-outline-subtle">
+    <div class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Upper Push &amp; Core</h1>
+        <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sat, Dec 12 · Locked</p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Interactive Rest Timer Pill -->
+        <!-- COMPONENT: chip-with-icon -->
+        <button id="rest-timer-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleTimer()" class="inline-flex items-center gap-1.5 min-h-[36px] px-gutter-md py-1 rounded-full bg-accent-muted border border-accent text-on-accent-muted font-metric text-metric-sm tabular-nums whitespace-nowrap transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+          <span id="rest-timer-label" data-design-text-token="metric-sm">Rest 1:30</span>
+        </button>
+
+        <!-- Subtle Finish Button -->
+        <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-gutter-md py-1 rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Finish</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slim Horizontal Progress Bar -->
+    <div class="px-page-margin pb-gutter-md flex items-center gap-gutter-md">
+      <div class="flex-1 h-1.5 rounded-full bg-surface-high overflow-hidden" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="9">
+        <div id="progress-fill" class="h-full bg-accent rounded-full transition-colors duration-state-change" style="width: 11%;"></div>
+      </div>
+      <span id="progress-count" class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">1 / 9 sets</span>
+    </div>
+  </header>
+
+  <!-- Scrollable Vertical List of Exercise Cards -->
+  <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+    <!-- Exercise Card 1: Incline Dumbbell Press -->
+    <!-- COMPONENT: card-action -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Incline Dumbbell Press</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            30° bench, tuck elbows slightly to protect left shoulder
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 8–10</span>
+      </header>
+
+      <!-- Set-Logging Table -->
+      <!-- COMPONENT: table-standard -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Reps</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Set 1: Completed -->
+            <tr class="set-row bg-accent-muted/40" data-done="true">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-accent tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">9</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Set 1 completed" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-accent text-on-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Set 2: Active -->
+            <tr class="set-row bg-surface-high" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">8–10</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-highest border border-outline text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Set 3: Upcoming -->
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">8–10</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline Form Tip Disclosure (Hidden by default) -->
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Keep shoulder blades pinned into the bench and lower dumbbells for a 2-second count until upper arms are parallel to the floor.
+        </p>
+      </div>
+
+      <!-- Card Actions: Form Tip & Swap -->
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Exercise Card 2: Cable Lateral Raise -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cable Lateral Raise</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            Lead with elbows, pause 1 s at shoulder height
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 12–15</span>
+      </header>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Reps</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 1" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Set pulley at wrist height and sweep slightly forward (20° scapular plane) to keep tension on the side delt.
+        </p>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Exercise Card 3: Weighted Plank -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Weighted Plank</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            Brace ribs down, squeeze glutes, breathe steady
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 45 s</span>
+      </header>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Time</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 1" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Tuck your pelvis slightly toward your ribs so the lower back stays neutral under load.
+        </p>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+  </main>
+
+  <!-- Persistent 2-Tab Bottom Navigation Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-surface-low border-t border-outline-subtle">
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="px-page-margin py-gutter-xs bg-surface-low">
+      <div role="tablist" class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../coach-view/CoachView.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Coach</span>
+        </a>
+        <a href="#" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fitness_center</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workout</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Scrim + Swap Exercise Bottom Sheet -->
+  <div class="fixed inset-0 z-40 bg-surface-lowest/80" aria-hidden="true"></div>
+  <section role="dialog" aria-modal="true" aria-labelledby="swap-title" class="fixed inset-x-0 bottom-0 z-50 rounded-t-xl bg-surface-low border-t border-outline-subtle px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+    <!-- Sheet Header -->
+    <header class="flex items-start justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h2 id="swap-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Swap Exercise</h2>
+        <p class="font-body text-body-sm text-on-surface-muted mt-0.5" data-design-text-token="body-sm">Replacing Incline Dumbbell Press</p>
+      </div>
+      <!-- COMPONENT: button-icon -->
+      <a href="../active-workout/ActiveWorkout.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close swap exercise" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-outline-subtle text-on-surface hover:bg-surface-high transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </a>
+    </header>
+
+    <!-- Quick Reason Chips -->
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Why are you swapping?</span>
+      <div class="flex items-center gap-gutter-sm flex-wrap">
+        <!-- COMPONENT: chip-filter-selected -->
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="selectReason(this)" class="reason-chip inline-flex items-center min-h-9 px-gutter-md py-1 rounded-full bg-accent-muted border border-accent text-on-accent-muted font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Equipment taken</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="selectReason(this)" class="reason-chip inline-flex items-center min-h-9 px-gutter-md py-1 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap hover:bg-surface-high transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Joint pain</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="selectReason(this)" class="reason-chip inline-flex items-center min-h-9 px-gutter-md py-1 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap hover:bg-surface-high transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Too tired</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2 AI-Suggested Replacement Cards -->
+    <div class="flex flex-col gap-gutter-md">
+      <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">AI-Suggested Replacements</span>
+
+      <!-- Replacement Card 1 (Best Match) -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex flex-col gap-1">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Incline Machine Press</h3>
+            <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-0.5 rounded-full bg-surface-high tabular-nums" data-design-text-token="metric-sm">3 × 8–10</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+            Fixed path, zero shoulder stabilization needed
+          </p>
+        </div>
+        <button type="button" class="inline-flex items-center justify-center min-h-10 px-gutter-lg py-gutter-sm rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-on-accent-muted transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-lg">Select</span>
+        </button>
+      </article>
+
+      <!-- Replacement Card 2 -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex flex-col gap-1">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Low-Incline Smith Press</h3>
+            <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-0.5 rounded-full bg-surface-high tabular-nums" data-design-text-token="metric-sm">3 × 8–10</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+            30° bench, controlled eccentric with easy rack-out
+          </p>
+        </div>
+        <button type="button" class="inline-flex items-center justify-center min-h-10 px-gutter-lg py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-lg hover:bg-surface-highest transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-lg">Select</span>
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    function selectReason(btn) {
+      document.querySelectorAll('.reason-chip').forEach((chip) => {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.className = 'reason-chip inline-flex items-center min-h-9 px-gutter-md py-1 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm whitespace-nowrap hover:bg-surface-high transition-colors duration-state-change';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'reason-chip inline-flex items-center min-h-9 px-gutter-md py-1 rounded-full bg-accent-muted border border-accent text-on-accent-muted font-label text-label-sm whitespace-nowrap transition-colors duration-state-change';
+    }
+  </script>
+
+  <script>
+    let timerSeconds = 90;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const label = document.getElementById('rest-timer-label');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 90;
+      timerInterval = setInterval(() => {
+        timerSeconds -= 1;
+        label.textContent = `Rest ${formatTime(Math.max(0, timerSeconds))}`;
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }, 1000);
+    }
+
+    function toggleSet(btn) {
+      const row = btn.closest('.set-row');
+      const isDone = row.getAttribute('data-done') === 'true';
+      row.setAttribute('data-done', isDone ? 'false' : 'true');
+
+      if (!isDone) {
+        row.className = 'set-row bg-accent-muted/40';
+        btn.className = 'set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-accent text-on-accent transition-colors duration-state-change';
+        const cells = row.querySelectorAll('td');
+        cells[0].className = 'py-2 pl-3 rounded-l-md font-metric text-metric-md text-accent tabular-nums';
+        cells[1].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+        cells[2].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+      } else {
+        row.className = 'set-row bg-surface-high';
+        btn.className = 'set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-highest border border-outline text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change';
+        const cells = row.querySelectorAll('td');
+        cells[0].className = 'py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface tabular-nums';
+        cells[1].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+        cells[2].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+      }
+
+      const allRows = document.querySelectorAll('.set-row');
+      const doneRows = document.querySelectorAll('.set-row[data-done="true"]');
+      const pct = Math.round((doneRows.length / allRows.length) * 100);
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-count').textContent = `${doneRows.length} / ${allRows.length} sets`;
+    }
+  </script>
+
+
+
+</body></html>
+
+<!-- Memory & History -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadence — Memory &amp; History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C0F500',
+        'on-accent': '#161F00',
+        'accent-muted': '#273500',
+        'on-accent-muted': '#D9FF75',
+        'surface': '#111318',
+        'surface-lowest': '#0C0E13',
+        'surface-low': '#1A1B21',
+        'surface-card': '#1E2025',
+        'surface-high': '#282A2F',
+        'surface-highest': '#33353A',
+        'on-surface': '#F0F0F7',
+        'on-surface-muted': '#AAABB2',
+        'outline': '#5D5E64',
+        'outline-subtle': '#2E3036',
+        'info': '#B5C9D9',
+        'on-info': '#081E29',
+        'info-container': '#1F333F',
+        'on-info-container': '#D0E5F5',
+        'danger': '#FFB4AB',
+        'on-danger': '#690005',
+        'danger-container': '#93000A',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'metric': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'metric-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Contextual Sticky Header -->
+  <header class="sticky top-0 z-30 bg-surface-low border-b border-outline-subtle">
+    <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <a href="../coach-view/CoachView.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Coach" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-subtle text-on-surface hover:bg-surface-high transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Memory &amp; History</h1>
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">What your coach remembers</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+
+    <!-- Section 1: Permanent Profile -->
+    <section class="flex flex-col gap-gutter-sm" aria-labelledby="profile-heading">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="profile-heading" class="font-title text-title-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="title-sm">Permanent Profile</h2>
+        <button type="button" class="inline-flex items-center gap-1 min-h-8 px-gutter-sm rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+          <span data-design-text-token="label-sm">Edit</span>
+        </button>
+      </div>
+
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-card border border-outline-subtle divide-y divide-outline-subtle">
+        <div class="p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-[20px] text-accent mt-0.5 shrink-0" aria-hidden="true">flag</span>
+          <div class="min-w-0">
+            <h3 class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Goals</h3>
+            <p class="font-body text-body-md text-on-surface mt-0.5 text-pretty" data-design-text-token="body-md">
+              Lean muscle &amp; upper-body strength · 4 days/wk
+            </p>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-[20px] text-danger mt-0.5 shrink-0" aria-hidden="true">healing</span>
+          <div class="min-w-0">
+            <h3 class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Injuries &amp; Guardrails</h3>
+            <p class="font-body text-body-md text-on-surface mt-0.5 text-pretty" data-design-text-token="body-md">
+              Left shoulder impingement — avoid steep 45° pressing; protect lower back
+            </p>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-[20px] text-info mt-0.5 shrink-0" aria-hidden="true">fitness_center</span>
+          <div class="min-w-0">
+            <h3 class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Equipment</h3>
+            <p class="font-body text-body-md text-on-surface mt-0.5 text-pretty" data-design-text-token="body-md">
+              Commercial gym (dumbbells, cables, machines, barbell)
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 2: Active Temporary Context -->
+    <section class="flex flex-col gap-gutter-sm" aria-labelledby="context-heading">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="context-heading" class="font-title text-title-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="title-sm">Active Temporary Context</h2>
+        <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums" data-design-text-token="metric-sm">2 active</span>
+      </div>
+
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle divide-y divide-outline-subtle">
+        <div class="temp-item p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Softball double header</p>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5" data-design-text-token="body-sm">Reduces lower-body fatigue load</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" onclick="cycleExpiry(this)" class="inline-flex items-center gap-1 min-h-9 px-gutter-md py-1 rounded-full bg-info-container border border-outline-subtle text-on-info-container font-metric text-metric-sm tabular-nums whitespace-nowrap">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">event</span>
+              <span data-design-text-token="metric-sm">Exp Dec 15</span>
+            </button>
+            <button type="button" aria-label="Remove Softball double header" onclick="this.closest(&#39;.temp-item&#39;).remove()" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="temp-item p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">5 h sleep</p>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5" data-design-text-token="body-sm">Trims volume &amp; high-CNS lifts</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" onclick="cycleExpiry(this)" class="inline-flex items-center gap-1 min-h-9 px-gutter-md py-1 rounded-full bg-surface-high border border-outline-subtle text-on-surface font-metric text-metric-sm tabular-nums whitespace-nowrap">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">event</span>
+              <span data-design-text-token="metric-sm">Exp Dec 12</span>
+            </button>
+            <button type="button" aria-label="Remove 5 h sleep" onclick="this.closest(&#39;.temp-item&#39;).remove()" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3: Recent Workouts Log -->
+    <section class="flex flex-col gap-gutter-sm" aria-labelledby="workouts-heading">
+      <h2 id="workouts-heading" class="font-title text-title-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="title-sm">Recent Workouts</h2>
+
+      <div class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lower Strength &amp; Mobility</h3>
+            <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">Thu, Dec 10</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+            Hamstrings tight after warm-up; kept RDLs light and felt solid.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Upper Pull &amp; Rear Delts</h3>
+            <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">Tue, Dec 8</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+            Grip held up well on chest-supported rows; zero shoulder pinch.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Conditioning &amp; Core</h3>
+            <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">Sun, Dec 6</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+            20 min incline walk + weighted carries; energy bounced back.
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent 2-Tab Bottom Navigation Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-surface-low border-t border-outline-subtle">
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="px-page-margin py-gutter-xs bg-surface-low">
+      <div role="tablist" class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../coach-view/CoachView.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">forum</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Coach</span>
+        </a>
+        <a href="../active-workout/ActiveWorkout.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fitness_center</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workout</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const dates = ['Exp Dec 12', 'Exp Dec 15', 'Exp Dec 18', 'Exp Dec 22'];
+    function cycleExpiry(btn) {
+      const span = btn.querySelector('[data-design-text-token]');
+      const idx = dates.indexOf(span.textContent.trim());
+      span.textContent = dates[(idx + 1) % dates.length];
+    }
+  </script>
+
+
+
+</body></html>
+
+<!-- Exercise Video & Form Tip -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadence — Active Workout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C0F500',
+        'on-accent': '#161F00',
+        'accent-muted': '#273500',
+        'on-accent-muted': '#D9FF75',
+        'surface': '#111318',
+        'surface-lowest': '#0C0E13',
+        'surface-low': '#1A1B21',
+        'surface-card': '#1E2025',
+        'surface-high': '#282A2F',
+        'surface-highest': '#33353A',
+        'on-surface': '#F0F0F7',
+        'on-surface-muted': '#AAABB2',
+        'outline': '#5D5E64',
+        'outline-subtle': '#2E3036',
+        'info': '#B5C9D9',
+        'on-info': '#081E29',
+        'info-container': '#1F333F',
+        'on-info-container': '#D0E5F5',
+        'danger': '#FFB4AB',
+        'on-danger': '#690005',
+        'danger-container': '#93000A',
+        'on-danger-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'metric': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'metric-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Workout Header + Progress Bar -->
+  <header class="sticky top-0 z-30 bg-surface-low border-b border-outline-subtle">
+    <div class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Upper Push &amp; Core</h1>
+        <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sat, Dec 12 · Locked</p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Interactive Rest Timer Pill -->
+        <!-- COMPONENT: chip-with-icon -->
+        <button id="rest-timer-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleTimer()" class="inline-flex items-center gap-1.5 min-h-[36px] px-gutter-md py-1 rounded-full bg-accent-muted border border-accent text-on-accent-muted font-metric text-metric-sm tabular-nums whitespace-nowrap transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+          <span id="rest-timer-label" data-design-text-token="metric-sm">Rest 1:30</span>
+        </button>
+
+        <!-- Subtle Finish Button -->
+        <button type="button" class="inline-flex items-center justify-center min-h-[36px] px-gutter-md py-1 rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Finish</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slim Horizontal Progress Bar -->
+    <div class="px-page-margin pb-gutter-md flex items-center gap-gutter-md">
+      <div class="flex-1 h-1.5 rounded-full bg-surface-high overflow-hidden" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="9">
+        <div id="progress-fill" class="h-full bg-accent rounded-full transition-colors duration-state-change" style="width: 11%;"></div>
+      </div>
+      <span id="progress-count" class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">1 / 9 sets</span>
+    </div>
+  </header>
+
+  <!-- Scrollable Vertical List of Exercise Cards -->
+  <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+    <!-- Exercise Card 1: Incline Dumbbell Press -->
+    <!-- COMPONENT: card-action -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Incline Dumbbell Press</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            30° bench, tuck elbows slightly to protect left shoulder
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 8–10</span>
+      </header>
+
+      <!-- Set-Logging Table -->
+      <!-- COMPONENT: table-standard -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Reps</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Set 1: Completed -->
+            <tr class="set-row bg-accent-muted/40" data-done="true">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-accent tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">9</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Set 1 completed" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-accent text-on-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Set 2: Active -->
+            <tr class="set-row bg-surface-high" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface tabular-nums" data-design-text-token="metric-md">8–10</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-highest border border-outline text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <!-- Set 3: Upcoming -->
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">55 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">8–10</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline Form Tip Disclosure (Hidden by default) -->
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Keep shoulder blades pinned into the bench and lower dumbbells for a 2-second count until upper arms are parallel to the floor.
+        </p>
+      </div>
+
+      <!-- Card Actions: Form Tip & Swap -->
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Exercise Card 2: Cable Lateral Raise -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cable Lateral Raise</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            Lead with elbows, pause 1 s at shoulder height
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 12–15</span>
+      </header>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Reps</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 1" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">15 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">12–15</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Set pulley at wrist height and sweep slightly forward (20° scapular plane) to keep tension on the side delt.
+        </p>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+    <!-- Exercise Card 3: Weighted Plank -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-surface-card border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Weighted Plank</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-0.5 text-pretty" data-design-text-token="body-sm">
+            Brace ribs down, squeeze glutes, breathe steady
+          </p>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted px-gutter-sm py-1 rounded-full bg-surface-high tabular-nums shrink-0" data-design-text-token="metric-sm">3 × 45 s</span>
+      </header>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <table class="w-full border-separate border-spacing-y-1.5">
+          <thead>
+            <tr class="text-left text-on-surface-muted">
+              <th scope="col" class="pb-0.5 pl-3 font-label text-label-sm" data-design-text-token="label-sm">Set</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Weight</th>
+              <th scope="col" class="pb-0.5 font-label text-label-sm" data-design-text-token="label-sm">Time</th>
+              <th scope="col" class="pb-0.5 pr-2 text-right font-label text-label-sm" data-design-text-token="label-sm">Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">1</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 1" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">2</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 2" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="set-row bg-surface-low" data-done="false">
+              <td class="py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">3</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">25 lbs</td>
+              <td class="py-2 font-metric text-metric-md text-on-surface-muted tabular-nums" data-design-text-token="metric-md">45 s</td>
+              <td class="py-1.5 pr-2 rounded-r-md text-right">
+                <button type="button" onclick="toggleSet(this)" aria-label="Complete set 3" class="set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-card border border-outline-subtle text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-tip-box rounded-md bg-surface-low border border-outline-subtle p-gutter-md" hidden>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Tuck your pelvis slightly toward your ribs so the lower back stays neutral under load.
+        </p>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="this.closest(&#39;article&#39;).querySelector(&#39;.form-tip-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-sm">Form Tip</span>
+        </button>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-gutter-md py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-sm hover:bg-surface-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Swap</span>
+        </button>
+      </footer>
+    </article>
+
+  </main>
+
+  <!-- Persistent 2-Tab Bottom Navigation Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-surface-low border-t border-outline-subtle">
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="px-page-margin py-gutter-xs bg-surface-low">
+      <div role="tablist" class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../coach-view/CoachView.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Coach</span>
+        </a>
+        <a href="#" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-md text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fitness_center</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Workout</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Scrim + Exercise Video & Form Tip Bottom Sheet -->
+  <div class="fixed inset-0 z-40 bg-surface-lowest/80" aria-hidden="true"></div>
+  <section role="dialog" aria-modal="true" aria-labelledby="video-sheet-title" class="fixed inset-x-0 bottom-0 z-50 rounded-t-xl bg-surface-low border-t border-outline-subtle px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+    <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+    <!-- Sheet Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h2 id="video-sheet-title" class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Incline Dumbbell Press</h2>
+        <p class="font-metric text-metric-sm text-on-surface-muted tabular-nums" data-design-text-token="metric-sm">3 × 8–10 · Form Demo</p>
+      </div>
+      <!-- COMPONENT: button-icon -->
+      <a href="../active-workout/ActiveWorkout.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close exercise video" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-outline-subtle text-on-surface hover:bg-surface-high transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </a>
+    </header>
+
+    <!-- 16:9 Looping Exercise Demo Video Player -->
+    <div class="relative w-full aspect-video rounded-lg overflow-hidden bg-surface-lowest border border-outline-subtle">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrALgd2LE18udVocSOv0yEnvgIABcb9P6DOf_o4VL1-P-obDRKEJ9ZAcgevReBjWplIAsxzAE3_Dg_7N9uU4CJvT-aQOHGYYx4KPUHAFZT1WxE_SNEY-lF70R4hGrVHZYOGv48fogPEk-Bvax56Uq_3bOgLGOjdSqIR_m3ZD00Y2HYDqw-tvVIPlK3_X3KNGcULP6whDRri1n6hWOCGIfrB4ClZURw21uEaN28VS_SV_RyOVLtkyeXX8pVCQKrtUKw" alt="Incline Dumbbell Press looping demo" class="w-full h-full object-cover">
+
+      <!-- Top Overlay Controls: LOOP badge, 0.5x Slow-Mo, Mute -->
+      <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-gutter-sm">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-lowest/85 text-accent font-metric text-metric-sm" data-design-text-token="metric-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">repeat</span>
+          <span>LOOP</span>
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="this.classList.toggle(&#39;text-accent&#39;); this.classList.toggle(&#39;border-accent&#39;);" class="inline-flex items-center justify-center min-h-8 px-2.5 rounded-full bg-surface-lowest/85 border border-outline-subtle text-on-surface font-metric text-metric-sm transition-colors duration-state-change">
+            <span data-design-text-token="metric-sm">0.5x</span>
+          </button>
+          <button type="button" aria-label="Toggle mute" onclick="const icon = this.querySelector(&#39;.material-symbols-outlined&#39;); icon.textContent = icon.textContent === &#39;volume_off&#39; ? &#39;volume_up&#39; : &#39;volume_off&#39;;" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-lowest/85 border border-outline-subtle text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Playback Scrubber -->
+      <div class="absolute bottom-0 inset-x-0 bg-surface-lowest/85 px-gutter-md py-2 flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Pause demo" class="text-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+        </button>
+        <div class="flex-1 h-1.5 rounded-full bg-surface-highest overflow-hidden">
+          <div class="h-full bg-accent rounded-full" style="width: 48%;"></div>
+        </div>
+        <span class="font-metric text-metric-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="metric-sm">0:06 / 0:12</span>
+      </div>
+    </div>
+
+    <!-- Key Cues (Setup, Execution, Mistake to Avoid) -->
+    <div class="flex flex-col gap-gutter-xs">
+      <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Key Cues</h3>
+      <ul class="flex flex-col gap-1.5">
+        <li class="flex items-start gap-gutter-sm rounded-md bg-surface-card border border-outline-subtle px-gutter-md py-2">
+          <span class="material-symbols-outlined text-[18px] text-accent mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Setup: Set bench to 30°, pin shoulder blades, feet flat.</span>
+        </li>
+        <li class="flex items-start gap-gutter-sm rounded-md bg-surface-card border border-outline-subtle px-gutter-md py-2">
+          <span class="material-symbols-outlined text-[18px] text-accent mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Execution: Lower for 2 s with elbows tucked 45°; drive up smoothly.</span>
+        </li>
+        <li class="flex items-start gap-gutter-sm rounded-md bg-surface-card border border-outline-subtle px-gutter-md py-2">
+          <span class="material-symbols-outlined text-[18px] text-danger mt-0.5 shrink-0" aria-hidden="true">error</span>
+          <span class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Avoid: Flaring elbows to 90° or bouncing dumbbells off the chest.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Dual Bottom Actions -->
+    <div class="flex flex-col gap-gutter-sm">
+      <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-lg py-gutter-sm rounded-full bg-surface-high border border-outline-subtle text-on-surface font-label text-label-lg hover:bg-surface-highest transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">videocam</span>
+        <span data-design-text-token="label-lg">Upload My Set for Form Check</span>
+      </button>
+
+      <form onsubmit="event.preventDefault()" class="flex items-center gap-gutter-xs rounded-full bg-surface-card border border-outline-subtle pl-gutter-lg pr-1.5 py-1.5">
+        <input type="text" placeholder="Ask coach about this exercise..." aria-label="Ask coach about this exercise" class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <button type="submit" aria-label="Send question" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-on-accent hover:bg-on-accent-muted transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    let timerSeconds = 90;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const label = document.getElementById('rest-timer-label');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 90;
+      timerInterval = setInterval(() => {
+        timerSeconds -= 1;
+        label.textContent = `Rest ${formatTime(Math.max(0, timerSeconds))}`;
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }, 1000);
+    }
+
+    function toggleSet(btn) {
+      const row = btn.closest('.set-row');
+      const isDone = row.getAttribute('data-done') === 'true';
+      row.setAttribute('data-done', isDone ? 'false' : 'true');
+
+      if (!isDone) {
+        row.className = 'set-row bg-accent-muted/40';
+        btn.className = 'set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-accent text-on-accent transition-colors duration-state-change';
+        const cells = row.querySelectorAll('td');
+        cells[0].className = 'py-2 pl-3 rounded-l-md font-metric text-metric-md text-accent tabular-nums';
+        cells[1].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+        cells[2].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+      } else {
+        row.className = 'set-row bg-surface-high';
+        btn.className = 'set-btn inline-flex items-center justify-center w-11 h-10 rounded-md bg-surface-highest border border-outline text-on-surface-muted hover:border-accent hover:text-accent transition-colors duration-state-change';
+        const cells = row.querySelectorAll('td');
+        cells[0].className = 'py-2 pl-3 rounded-l-md font-metric text-metric-md text-on-surface tabular-nums';
+        cells[1].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+        cells[2].className = 'py-2 font-metric text-metric-md text-on-surface tabular-nums';
+      }
+
+      const allRows = document.querySelectorAll('.set-row');
+      const doneRows = document.querySelectorAll('.set-row[data-done="true"]');
+      const pct = Math.round((doneRows.length / allRows.length) * 100);
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-count').textContent = `${doneRows.length} / ${allRows.length} sets`;
+    }
+  </script>
+
+
+
+</body></html>
