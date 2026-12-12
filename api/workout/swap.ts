@@ -1,4 +1,4 @@
-import { formatApiError, parseBody, runWorkoutSwap, type ApiReq, type ApiRes } from "../_coachShared";
+import { formatApiError, isRateLimited, parseBody, runWorkoutSwap, type ApiReq, type ApiRes } from "../_coachShared.js";
 
 export default async function handler(req: ApiReq, res: ApiRes) {
   if (req.method === "OPTIONS") {
@@ -7,6 +7,10 @@ export default async function handler(req: ApiReq, res: ApiRes) {
   }
   if (req.method !== "POST") {
     res.status(405).json({ error: "Method not allowed" });
+    return;
+  }
+  if (isRateLimited(req)) {
+    res.status(429).json({ error: "Too many requests. Please wait a minute and try again." });
     return;
   }
   try {

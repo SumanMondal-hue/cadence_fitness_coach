@@ -825,11 +825,11 @@ export default function App() {
 
   const handleUploadFormCheckInChat = async (file: File) => {
     setErrorBanner(null);
-    if (file.size > 15 * 1024 * 1024) {
+    if (file.size > 3 * 1024 * 1024) {
       setErrorBanner(
         `Clip is ${(file.size / (1024 * 1024)).toFixed(
           1
-        )} MB. Please upload a short video under 15 MB so inline analysis stays fast.`
+        )} MB. Please upload a short video under 3 MB so inline analysis stays fast.`
       );
       return;
     }

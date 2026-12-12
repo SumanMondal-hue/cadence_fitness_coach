@@ -283,10 +283,10 @@ export async function analyzeFormVideo(
   exerciseName: string | undefined,
   contextInput: CoachContextInput
 ): Promise<FormCheckResult> {
-  const MAX_BYTES = 15 * 1024 * 1024;
+  const MAX_BYTES = 3 * 1024 * 1024;
   if (file.size > MAX_BYTES) {
     throw new Error(
-      `Video is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Please keep form check clips under 15 MB for fast analysis.`
+      `Video is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Please keep form check clips under 3 MB for fast analysis.`
     );
   }
 

@@ -45,11 +45,11 @@ export const FormCheckSheet: React.FC<FormCheckSheetProps> = ({
     setError(null);
     setResult(null);
 
-    if (file.size > 15 * 1024 * 1024) {
+    if (file.size > 3 * 1024 * 1024) {
       setError(
         `Clip is ${(file.size / (1024 * 1024)).toFixed(
           1
-        )} MB. Please choose a short clip under 15 MB so upload and analysis stay fast.`
+        )} MB. Please choose a short clip under 3 MB so upload and analysis stay fast.`
       );
       return;
     }
@@ -139,7 +139,7 @@ export const FormCheckSheet: React.FC<FormCheckSheetProps> = ({
               Upload or Record Your Set
             </span>
             <span className="font-body text-[12px] text-on-surface-muted">
-              Short clip under 15 MB · Checked against your injury guardrails
+              Short clip under 3 MB · Checked against your injury guardrails
             </span>
           </button>
         )}

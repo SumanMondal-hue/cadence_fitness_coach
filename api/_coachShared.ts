@@ -20,6 +20,7 @@ export function getAiClient(): GoogleGenAI {
 export interface ApiReq {
   method?: string;
   body?: unknown;
+  headers?: Record<string, string | string[] | undefined>;
 }
 
 export interface ApiRes {
@@ -27,6 +28,25 @@ export interface ApiRes {
   json: (body: unknown) => void;
   setHeader?: (name: string, value: string) => void;
   end?: () => void;
+}
+
+// Basic abuse protection: max requests per minute from one IP address.
+// The count lives in memory, so it resets when the server restarts and is not
+// shared between server instances. Use a Vercel Firewall rule for a strict limit.
+const RATE_LIMIT = 15;
+const RATE_WINDOW_MS = 60_000;
+const hits = new Map<string, number[]>();
+
+export function isRateLimited(req: ApiReq): boolean {
+  const header = req.headers?.["x-real-ip"] ?? req.headers?.["x-forwarded-for"];
+  const ip = (Array.isArray(header) ? header[0] : header)?.split(",")[0]?.trim() || "unknown";
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const recent = (hits.get(ip) || []).filter((time) => now - time < RATE_WINDOW_MS);
+  const limited = recent.length >= RATE_LIMIT;
+  if (!limited) recent.push(now);
+  hits.set(ip, recent);
+  return limited;
 }
 
 export interface UserOnboardingContext {
