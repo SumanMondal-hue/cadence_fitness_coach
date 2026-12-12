@@ -217,6 +217,20 @@ function buildDeterministicPromptContext(ctx: ContextPayload): string {
     .join("\n");
 }
 
+function safeParseModelJson<T>(raw: string | undefined, fallback: T): T {
+  const text = (raw || "").trim();
+  if (!text) return fallback;
+  const unfenced = text
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  try {
+    return JSON.parse(unfenced) as T;
+  } catch {
+    return fallback;
+  }
+}
+
 function formatApiError(err: unknown): { status: number; message: string } {
   const raw = err instanceof Error ? err.message : String(err);
   if (raw.includes("GEMINI_API_KEY is not configured")) {
@@ -472,8 +486,12 @@ ${message}`;
         },
       });
 
-      const parsed = JSON.parse((response.text || "{}").trim());
-      res.json(parsed);
+      const parsed = safeParseModelJson<{ reply?: string }>(response.text, {});
+      res.json(
+        parsed.reply
+          ? parsed
+          : { reply: (response.text || "").trim() || "Ready whenever you are—tell me what you want to train." }
+      );
     } catch (err) {
       const formatted = formatApiError(err);
       res.status(formatted.status).json({ error: formatted.message });
@@ -543,7 +561,7 @@ Rules:
         },
       });
 
-      const parsed = JSON.parse((response.text || '{"replacements":[]}').trim());
+      const parsed = safeParseModelJson(response.text, { replacements: [] });
       res.json(parsed);
     } catch (err) {
       const formatted = formatApiError(err);
@@ -664,7 +682,7 @@ Return 2 to 4 concrete timestamped observations (e.g. "0:04", "0:11") marking wh
         },
       });
 
-      const parsed = JSON.parse((response.text || "{}").trim());
+      const parsed = safeParseModelJson(response.text, {});
       res.json(parsed);
     } catch (err) {
       const formatted = formatApiError(err);

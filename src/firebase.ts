@@ -1,8 +1,10 @@
 import { initializeApp } from "firebase/app";
 import {
+  browserLocalPersistence,
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
+  setPersistence,
   signInWithPopup,
   signOut,
   type User,
@@ -15,6 +17,9 @@ const app = initializeApp(firebaseConfig);
 // CRITICAL: Always pass the provisioned Enterprise firestoreDatabaseId
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
+
+// Keep sessions persisted across reloads safely in browsers that allow localStorage
+void setPersistence(auth, browserLocalPersistence).catch(() => undefined);
 
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({

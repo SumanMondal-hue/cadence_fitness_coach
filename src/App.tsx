@@ -207,7 +207,19 @@ export default function App() {
         setSelectedWeekDay(null);
         setLockedProposalIds([]);
       } catch (err) {
-        setFatalError(err instanceof Error ? err : new Error(String(err)));
+        const message = err instanceof Error ? err.message : String(err);
+        console.error("Cloud sync load failed:", message);
+        const guest = loadInitialState();
+        setSettings(guest.settings);
+        setPermanentProfile(guest.permanent_profile);
+        setTemporaryContext(guest.temporary_context);
+        setActiveWorkout(guest.active_workout);
+        setWorkoutHistory(guest.workout_history);
+        setChatMessages(guest.chat_messages);
+        setWeeklyPreview(guest.weekly_preview);
+        setErrorBanner(
+          "Signed in, but cloud sync could not load right now. Using local data until reconnected."
+        );
       } finally {
         setCloudLoading(false);
       }
@@ -318,13 +330,40 @@ export default function App() {
       await signInWithPopup(auth, googleProvider);
       setMemoryOpen(false);
     } catch (err) {
+      const code =
+        typeof err === "object" && err !== null && "code" in err
+          ? String((err as { code?: unknown }).code || "")
+          : "";
       const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes("popup-closed-by-user") || msg.includes("cancelled-popup-request")) {
+      console.error("Google Sign-In failed:", code || msg);
+      if (
+        code === "auth/popup-closed-by-user" ||
+        code === "auth/cancelled-popup-request" ||
+        msg.includes("popup-closed-by-user") ||
+        msg.includes("cancelled-popup-request")
+      ) {
         setAuthError("Google sign-in was cancelled. Try again or continue as Guest.");
-      } else if (msg.includes("popup-blocked")) {
-        setAuthError("Pop-up was blocked by your browser. Please allow pop-ups or continue as Guest.");
+      } else if (code === "auth/popup-blocked" || msg.includes("popup-blocked")) {
+        setAuthError(
+          "Pop-up was blocked by your browser. Allow pop-ups for this site and try again, or continue as Guest."
+        );
+      } else if (code === "auth/unauthorized-domain" || msg.includes("unauthorized-domain")) {
+        const host = typeof window !== "undefined" ? window.location.hostname : "this domain";
+        setAuthError(
+          `Google Sign-In is not authorized on "${host}" yet. Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains, or continue as Guest.`
+        );
+      } else if (code === "auth/operation-not-allowed") {
+        setAuthError(
+          "Google Sign-In is currently disabled in Firebase Console → Authentication → Sign-in method."
+        );
+      } else if (code === "auth/network-request-failed") {
+        setAuthError(
+          "Network error while contacting Google Sign-In. Check your connection and try again."
+        );
       } else {
-        setAuthError("Unable to sign in with Google right now. You can continue as Guest.");
+        setAuthError(
+          `Unable to sign in with Google${code ? ` (${code})` : ""}. Please try again or continue as Guest.`
+        );
       }
     } finally {
       setIsSigningIn(false);

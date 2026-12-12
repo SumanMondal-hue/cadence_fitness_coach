@@ -162,28 +162,73 @@ export interface CoachChatResponse {
   weekly_preview?: Omit<WeeklyPreview, "id">;
 }
 
+async function postJson<T>(
+  url: string,
+  payload: unknown,
+  fallbackError: string
+): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error("Could not connect to AI Coach. Check your internet connection and try again.");
+  }
+
+  const rawText = await res.text();
+  let data: Record<string, unknown> | null = null;
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText) as Record<string, unknown>;
+    } catch {
+      data = null;
+    }
+  }
+
+  if (!res.ok) {
+    const serverError = typeof data?.error === "string" ? data.error : "";
+    if (serverError) {
+      throw new Error(serverError);
+    }
+    if (res.status === 404 || res.status === 405) {
+      throw new Error(
+        "AI Coach endpoint is unavailable on this deployment. Make sure the /api routes and GEMINI_API_KEY are configured."
+      );
+    }
+    if (res.status === 503) {
+      throw new Error("AI Coach is not configured yet. Please set GEMINI_API_KEY on the server.");
+    }
+    throw new Error(`${fallbackError} (HTTP ${res.status})`);
+  }
+
+  if (!data) {
+    throw new Error(
+      "AI Coach returned an unexpected response. Make sure the /api routes are deployed correctly."
+    );
+  }
+
+  return data as T;
+}
+
 export async function sendCoachChat(
   message: string,
   history: ChatMessage[],
   contextInput: CoachContextInput,
   attachedContext?: CoachAttachedContext | null
 ): Promise<CoachChatResponse> {
-  const res = await fetch("/api/coach/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+  return postJson<CoachChatResponse>(
+    "/api/coach/chat",
+    {
       message,
       history: history.slice(-8).map((m) => ({ role: m.role, text: m.text })),
       context: buildApiContext(contextInput),
       attachedContext: attachedContext || null,
-    }),
-  });
-
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || "Failed to reach AI Coach.");
-  }
-  return data;
+    },
+    "Failed to reach AI Coach."
+  );
 }
 
 export async function fetchExerciseSwaps(
@@ -193,10 +238,9 @@ export async function fetchExerciseSwaps(
   otherExerciseNames: string[],
   contextInput: CoachContextInput
 ): Promise<SwapReplacement[]> {
-  const res = await fetch("/api/workout/swap", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+  const data = await postJson<{ replacements?: SwapReplacement[] }>(
+    "/api/workout/swap",
+    {
       exercise: {
         name: exercise.name,
         sets: exercise.sets,
@@ -206,13 +250,9 @@ export async function fetchExerciseSwaps(
       customNote,
       otherExerciseNames,
       context: buildApiContext(contextInput),
-    }),
-  });
-
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || "Failed to generate exercise replacements.");
-  }
+    },
+    "Failed to generate exercise replacements."
+  );
   return data.replacements || [];
 }
 
@@ -221,10 +261,9 @@ export async function askExerciseQuestion(
   question: string,
   contextInput: CoachContextInput
 ): Promise<string> {
-  const res = await fetch("/api/workout/exercise-qa", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+  const data = await postJson<{ answer?: string }>(
+    "/api/workout/exercise-qa",
+    {
       exercise: {
         name: exercise.name,
         sets: exercise.sets,
@@ -233,13 +272,9 @@ export async function askExerciseQuestion(
       },
       question,
       context: buildApiContext(contextInput),
-    }),
-  });
-
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || "Failed to ask coach about this exercise.");
-  }
+    },
+    "Failed to ask coach about this exercise."
+  );
   return data.answer || "";
 }
 
@@ -266,20 +301,14 @@ export async function analyzeFormVideo(
   const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
   const mimeType = file.type || "video/mp4";
 
-  const res = await fetch("/api/workout/form-check", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+  return postJson<FormCheckResult>(
+    "/api/workout/form-check",
+    {
       videoBase64: base64,
       mimeType,
       exerciseName,
       context: buildApiContext(contextInput),
-    }),
-  });
-
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || "Failed to analyze form video.");
-  }
-  return data;
+    },
+    "Failed to analyze form video."
+  );
 }
